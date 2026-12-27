@@ -1,0 +1,887 @@
+\documentclass[11pt,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,txfonts,indentfirst}
+\usepackage[a4paper,textwidth=15cm,textheight=23.6cm,centering,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,linktoc=all,hyperfootnotes=false]{hyperref}
+\setcounter{tocdepth}{2}
+\pagestyle{myheadings}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\allowdisplaybreaks
+\raggedbottom
+\author{Ziming Wang\thanks{E-mail: \texttt{Zimingwang@bupt.edu.cn}.}}
+\date{}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\AAff}{\mathbb A}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\LL}{\mathcal L}
+
+\newcommand{\cU}{\mathcal U}
+
+\newcommand{\bS}{\mathbb S}
+\newcommand{\ol}{\overline}
+\newcommand{\rk}{\operatorname{rank}}
+\renewcommand{\labelenumi}{(\roman{enumi})}
+\renewcommand{\labelenumii}{(\alph{enumii})}
+\hypersetup{pdftitle={The Bourgain--Rudnick cap bound from Vojta's height inequality}}
+\markboth{\normalfont\footnotesize\scshape Lattice points in spherical caps}
+{\normalfont\footnotesize\scshape The Bourgain--Rudnick cap bound}
+\title{\bfseries The Bourgain--Rudnick cap bound\\from Vojta's height inequality}
+\begin{document}
+\maketitle
+\begingroup
+\renewcommand\thefootnote{}
+\footnotetext{2020 \textit{Mathematics Subject Classification}. Primary 11P21.
+Secondary 11G50, 11J97, 14G05.\par
+\textit{Key words and phrases.} Lattice points, spherical caps, toral eigenfunctions,
+Vojta's inequality, rational points, integral points on curves.}
+\endgroup
+\begin{abstract}
+We prove the spherical cap conjecture of Bourgain and Rudnick
+\cite[Section~2.2]{BR} using the rational-point case of OpenAI's
+Theorem~A \cite{OAI} with empty boundary. Uniformly in both centers,
+a ball of radius $r$ meets a sphere of radius $R\ge1$ in at most
+$O_\eps(R^\eps(1+r^2/R))$ integer points. For a rational sphere center
+of denominator $d$ we obtain $O_\eps((1+r)^\eps(1+r^2/(Rd)))$.
+We also treat arbitrary fixed full-rank lattices. The proof uses a
+single projective point to encode several equal-length vectors.
+Repulsion from the diagonal forces sufficiently small caps onto
+curves of bounded degree.
+\end{abstract}
+\tableofcontents
+
+\section{Introduction}
+\subsection{Background and motivation}
+
+The frequencies of an eigenfunction of the flat three-dimensional torus lie
+on a sphere. Restriction estimates for such eigenfunctions led Bourgain
+and Rudnick \cite{BR} to study the largest number of lattice points in a
+single spherical cap. For $R\ge1$ and $r>0$ write
+$$
+ F_3(R,r)=\sup_{w\in R\bS^2}
+ \#\{m\in\Z^3:|m|=R,\ |m-w|\le r\}.
+$$
+In the range $r=o(R)$ they record the following estimates in
+\cite[Section~2.2, p.~885]{BR}.
+$$
+ F_3(R,r)\lesssim_\eps R^\eps(1+r^2/R^{1/2}),\quad
+ F_3(R,r)\lesssim_{\eps,\theta}R^\eps(1+r(r/R)^\theta),
+ \quad 0<\theta<1/15 .
+$$
+Immediately after their equation (2.5) they conjectured the upper bound
+$R^\eps(1+r^2/R)$ up to a constant for $r<R^{1-\delta}$ with $\delta>0$ fixed.
+For squarefree $n=R^2\equiv3\pmod8$, Humphries and Radziwi\l\l\
+\cite{HR} obtained small-scale equidistribution for balls of normalized
+area at least $n^{-\theta}$, $0<\theta<1/12$. In the discussion of the
+cap conjecture they also give the counting bound
+$$
+ n^{1/2+\eps}u^2+n^{5/12+\eps}u^{1-\eps}
+$$
+up to a constant, for normalized radius $u=r/R\lesssim1$.
+Under the generalized Lindel\"of hypothesis they indicate that $5/12$
+can be replaced by $1/4$. At $r=\sqrt R$ we have $u=n^{-1/4}$, so
+the latter bound gives the conjectured exponent on these shells.
+
+The square-root scale is decisive. A covering by caps at that scale
+gives the larger radii, and monotonicity gives the smaller ones.
+The conjecture concerns the maximum over all centers, so a bound for
+average cap counts alone would leave a gap. An application of the conjectured upper bound to
+nodal intersections of arithmetic random waves with straight segments
+on the three-torus was given by Maffucci \cite{Maf}.
+
+Our argument is related to McKinnon's repulsion principle \cite{McK}.
+The negative canonical class of the quadric surface makes it important
+to choose a compactification adapted to the equal-length constraint.
+We use one projective space for the entire tuple. The canonical class
+of the resulting complete intersection and the codimension of its
+diagonal give the two exponents that lead to the square-root scale.
+For a rational form and center the tuple represents a rational point
+even when the radius is irrational. Thus we need only the rational-point case
+of OpenAI's height inequality \cite[Theorem~A]{OAI}, with empty boundary.
+We state this input in Section~\ref{height}. Zhang and Zhang
+\cite{ZZ} used the empty-boundary inequality in a different lattice
+problem, to control additive relations among points on a circle
+in their work on eigenfunctions of the two-torus.
+
+\subsection{Main results}
+
+Write $B(w,r)$ for a closed Euclidean ball. Our main result includes
+the conjecture with no restriction on the location of the cap or on the
+arithmetic of the radius.
+
+\begin{theorem}\label{main}
+For every $\eps>0$, $R\ge1$ and $r>0$,
+\begin{equation}\label{br}
+ F_3(R,r)\lesssim_\eps R^\eps\left(1+\frac{r^2}{R}\right).
+\end{equation}
+In particular $F_3(R,\sqrt R)\lesssim_\eps R^\eps$.
+\end{theorem}
+
+There is a stronger estimate in which the small power depends only
+on the local radius. It also detects the denominator of the sphere
+center. For a fixed real symmetric positive definite matrix $A$ of
+size three, define
+$$
+ N_A(c,w;R,r)=\#\{x\in\Z^3:(x-c)^{\mathsf T}A(x-c)=R^2,\ |x-w|\le r\}.
+$$
+We call $A$ projectively rational if it is a real scalar multiple of a
+rational matrix. For $c\in\Q^3$, write $d(c)=\min\{d\in\Z_{>0}:dc\in\Z^3\}$.
+
+\begin{theorem}\label{real}
+Let $A$ be as above. For every $\eps>0$, $R\ge1$, $r>0$ and $c,w\in\R^3$
+the following estimates hold.
+\begin{enumerate}
+\item If $A$ is projectively rational and $c\in\Q^3$, then
+\begin{equation}\label{ell}
+ N_A(c,w;R,r)\lesssim_{A,\eps}(1+r)^\eps
+ \left(1+\frac{r^2}{R\,d(c)}\right).
+\end{equation}
+\item If $A$ is not projectively rational or $c\notin\Q^3$, then
+\begin{equation}\label{irr}
+ N_A(c,w;R,r)\lesssim_\eps(1+r)^\eps.
+\end{equation}
+The constant in \eqref{irr} is independent of $A$.
+\end{enumerate}
+\end{theorem}
+
+For example, on a sphere centered at a rational point of denominator
+at least $R$, the whole sphere contains $O_\eps(R^\eps)$ integer
+points. For the unit lattice and center zero, \eqref{ell} gives
+\eqref{br} when $r\le2R$, and larger caps are covered by the case $r=2R$.
+
+\begin{corollary}\label{lat}
+For any fixed full-rank lattice $\Lambda\subset\R^3$, any translate
+$\Lambda+b$ and any sphere of radius $R\ge1$,
+$$
+ \#\left((\Lambda+b)\cap(c+R\bS^2)\cap B(w,r)\right)
+ \lesssim_{\Lambda,\eps} R^\eps(1+r^2/R).
+$$
+\end{corollary}
+\begin{proof}
+For $r\ge2R$ we may recenter the ball at a point of the sphere and
+take radius $2R$. Write $\Lambda=M\Z^3$. Pull back by $x\mapsto M^{-1}(x-b)$
+and apply Theorem~\ref{real} with $A=M^{\mathsf T}M$ and local radius $\|M^{-1}\|r$.
+\end{proof}
+
+The denominator in \eqref{ell} has a direct consequence for lattice
+points in a single residue class. For comparison, Ellenberg, Michel
+and Venkatesh \cite{EMV} studied asymptotic distribution over residue
+classes on squarefree shells. The following upper bound holds in every
+class, with no coprimality restriction on the modulus.
+
+\begin{corollary}\label{congruence}
+Let $a\in\Z^3$, $q\ge1$ be an integer and $g=\gcd(a_1,a_2,a_3,q)$.
+Uniformly for $R\ge1$, $r>0$ and $w\in\R^3$,
+\begin{equation}\label{residue}
+ \#\{x\in\Z^3:|x|=R,\ |x-w|\le r,\ x\equiv a\pmod q\}
+ \lesssim_\eps (1+r/q)^\eps\left(1+\frac{gr^2}{Rq^2}\right).
+\end{equation}
+In particular a primitive class modulo $q$ contains at most
+$O_\eps(R^\eps(1+R/q^2))$ points of the entire sphere.
+\end{corollary}
+\begin{proof}
+If $q\le R$, write $x=a+qm$ and apply \eqref{ell} to the sphere of
+radius $R/q$ with center $-a/q$, which has denominator $q/g$.
+If $q>R$, the rescaled sphere lies in a ball of radius one, which
+contains a bounded number of integer points. The last assertion follows
+by taking $g=1$, $w=0$ and $r=R$.
+\end{proof}
+
+We explain the exponents in \eqref{br}. For a rational positive
+definite form $Q$ and $k$ equal-norm vectors, the projective complete
+intersection $X_k$ defined by $Q(x_i)=Q(x_1)$ has canonical class
+$-(k+2)H$. The diagonal has codimension $2k-2$, so blowing it up
+contributes $2k-3$ times the exceptional divisor. For a nonconstant tuple of integer points
+in a cap of radius $r$, the projective height of the tuple of differences
+from its first entry is at most $\log(2r)$.
+For points in a cap of radius $R^{1/2-\delta}$ this yields a gain
+with coefficient
+$$
+ (2k-3)(1/2+\delta)-(k+2)=(2k-3)\delta-7/2 .
+$$
+We may choose $k$ after fixing $\delta$. The exceptional set in the
+height inequality then gives a bounded-degree equation cutting the
+sphere properly. The use of a single projective space is essential to
+this calculation. Separate projectivization of the blocks loses the
+linear system of their differences.
+
+The uniform estimate for the resulting curves is a special case of
+Barreto and Price
+\cite[Corollary~1.4 and Lemma~2.3]{BP}. Their affine concentration theorem
+is uniform in the coefficients. For a smooth quadric surface with a smooth
+hyperplane section at infinity the logarithmic canonical class is $-H$,
+so the ambient estimate from that theorem still has a positive exponent.
+On a curve without real points at infinity the corresponding exponent
+is zero. We include the curve argument to specify precisely the inputs
+and uniformity needed here.
+
+\subsection{Organization}
+
+Section~\ref{height} records the height inequality and analyzes the
+equal-norm varieties. Section~\ref{sec:descent} proves the bounded-degree
+reduction. Section~\ref{curves} proves the uniform curve estimate by
+specializing the fiber-power method of \cite{BP}. Section~\ref{finish}
+passes to real quadratic forms and recovers the critical radius.
+
+\subsection{Notation}
+
+We use the following conventions.
+\begin{itemize}
+\item The norms $|\cdot|$ and $|\cdot|_\infty$ are the Euclidean and
+maximum norms. The letter $H$ denotes the hyperplane class on the
+projective space under consideration or its indicated pullback.
+\item We write $U\lesssim_{\alpha} V$ if $U\le C_\alpha V$, and
+$U\sim_\alpha V$ for the corresponding two-sided comparison.
+All constants are independent of the centers and scale parameters
+unless a dependence is indicated.
+\item All heights are logarithmic. For line bundles we use additive
+notation and write $\equiv_{\rm lin}$ for linear equivalence.
+The degree of an affine curve is the degree of its projective closure.
+\end{itemize}
+
+\section{The height inequality and the equal-norm varieties}\label{height}
+\subsection{The arithmetic input}
+
+We use the following special case of \cite[Theorem~A]{OAI}. In its
+notation take the ground field to be $\Q$, the degree bound to be one
+and the boundary divisor to be empty. The discriminant and counting
+terms then both vanish.
+
+\begin{theorem}[OpenAI]\label{vojta}
+Let $Y$ be a smooth projective geometrically integral variety over $\Q$
+and let $L$ be a big line bundle on $Y$. For every rational $\eta>0$
+there are a proper closed subset $Z\subsetneq Y$ and a constant $C$
+such that
+\begin{equation}\label{V}
+ h_{K_Y}(P)\le\eta h_L(P)+C,\quad P\in Y(\Q)\setminus Z .
+\end{equation}
+\end{theorem}
+
+We use $\eta=1$ in both applications, with $Y$ and $L$ fixed before
+varying the points.
+For a projective point represented by a primitive integer vector $z$,
+$h([z])=\log|z|_\infty$. We use additivity, functoriality and the bounded
+ambiguity of Weil heights as in \cite{HS}. We recall two consequences.
+If $D$ is effective, $h_D$ is bounded below off its support. If
+a rational point off $D$ reduces into $D$ at a good prime $p$, then
+\begin{equation}\label{hit}
+ h_D(P)\ge\log p-O(1).
+\end{equation}
+Indeed choose a very ample bundle $M$ such that $M-D$ is globally
+generated. In the complete embedding by $M$, generators of $M-D$
+multiplied by the section of $D$ are given by integral linear forms
+after clearing fixed denominators. They do not all vanish at $P$.
+Applied to primitive coordinates they are all divisible by $p$ in
+the second situation, outside a fixed finite set of primes. Comparing
+the heights for $M$ and $M-D$ gives both assertions.
+
+\subsection{A common projective space}
+
+Fix a positive definite ternary quadratic form $Q$ over $\Q$. For $k\ge1$
+let $X_k\subset\PP^{3k-1}$ be given in blocks of three by
+\begin{equation}\label{X}
+ Q(x_i)=Q(x_1),\quad 2\le i\le k .
+\end{equation}
+The blocks have a single common scale. We write $V_k$ for the affine cone
+and $\Delta_k$ for the projective plane $x_1=\cdots=x_k$.
+
+\begin{lemma}\label{model}
+The variety $X_k$ is geometrically integral, normal and of dimension $2k$,
+with $K_{X_k}\equiv_{\rm lin}-(k+2)H$. The diagonal $\Delta_k$ is in
+the smooth locus. There is a projective resolution
+$\sigma:\widetilde X_k\to X_k$ over $\Q$, an isomorphism on the smooth
+locus, such that
+$$
+ K_{\widetilde X_k}\equiv_{\rm lin}\sigma^*K_{X_k}+G_k
+$$
+with $G_k$ effective and supported over the singular locus.
+\end{lemma}
+\begin{proof}
+For $k=1$ the assertions are immediate. For $k\ge2$ the affine variety
+$V_k$ fibers over the common value of $Q$.
+Away from zero the geometric fibers are products of smooth integral
+quadrics of dimension two. The zero fiber is a product of integral
+quadric cones of the same dimension. Since there are $k-1$ equations
+in $3k$ variables, no component can lie over zero. Equivalently the same
+dimension argument excludes components over any single value.
+The geometric generic fiber is integral. Thus the equations define a
+generically reduced complete intersection with a single component,
+hence a geometrically integral scheme. Its dimension is $2k+1$.
+Adjunction gives
+$$
+ K_{X_k}\equiv_{\rm lin}(-3k+2(k-1))H=-(k+2)H .
+$$
+
+The Jacobian drops rank exactly when at least two blocks vanish.
+For instance, using the common value as an extra variable, a row relation
+has coefficients summing to zero and supported on the zero blocks.
+The locus with exactly $2\le s<k$ zero blocks has projective dimension
+$2(k-s)-1$, hence codimension $2s+1$. Normality follows from the
+complete intersection property and regularity in codimension one.
+The diagonal has no zero block.
+
+We give the resolution calculation since the discrepancy sign will
+matter. For a proper subset $I\subset\{1,\ldots,k\}$ with $|I|\ge2$,
+let $Z_I$ be the locus where all blocks in $I$ vanish. Blow up their
+strict transforms in decreasing order of $|I|$, taking any order for
+equal sizes. Near a geometric point with precisely $s$ zero blocks the
+local model in the \'etale topology is
+$$
+ \AAff^{2(k-s)-1}\times V_s
+$$
+near the vertex in the second factor. Indeed, in each nonzero block
+one can use $Q$ as one of three local parameters. On projectivizing,
+one coordinate along the common scaling direction is removed. More
+explicitly, use an affine chart fixing one nonzero coordinate in a
+nonzero block. The common value at the point is zero, so the derivative
+of $Q$ on this block remains nonzero on the chart by Euler's identity.
+Eliminating the common value by one zero block leaves precisely the
+equations of $V_s$. The centers through the point correspond to
+subsets of its zero blocks.
+
+The first blowup there is the blowup of the vertex of $V_s$.
+It is the total space of $\OO_{X_s}(-1)$, as is also seen in the
+ordinary blowup charts by dividing the quadrics by the square of the
+exceptional parameter. The relative canonical coefficient is
+$$
+ 3s-1-2(s-1)=s+1.
+$$
+Here $3s-1$ is the coefficient for the ambient affine blowup and the
+$s-1$ strict transforms are obtained from equations of order two.
+They remain a complete intersection by the description of the total space.
+The remaining centers in this chart are the inverse images of the
+corresponding centers on $X_s$ under the line bundle projection.
+Blowup commutes with this smooth base change and relative canonical
+divisors pull back under it. Induction starting at the smooth varieties
+$X_1$ and $X_2$ proves that the final space is smooth and that the
+accumulated discrepancy is effective. All centers are defined over
+$\Q$ and lie over the singular locus.
+\end{proof}
+
+\section{Repulsion on the equal-norm variety}\label{sec:descent}
+\subsection{A height for the diagonal}
+
+Let $k\ge3$. Blow up $\widetilde X_k$ along $\Delta_k$, which is
+unchanged by the resolution of Lemma~\ref{model}. Write $Y_k$ for the
+result, $E$ for the exceptional divisor and $\pi:Y_k\to X_k$ for the
+composite morphism. We use $H$ for $\pi^*H$ as well. Since the center
+is smooth of codimension $2k-2$, we have
+\begin{equation}\label{KY}
+ K_{Y_k}\equiv_{\rm lin}-(k+2)H+(2k-3)E+G
+\end{equation}
+where $G$ is effective over the singular locus of $X_k$.
+The bundle $H$ is big because the original hyperplane bundle is very
+ample and $\pi$ is birational.
+
+The linear forms $x_i-x_1$ for $2\le i\le k$, taken coordinate by
+coordinate, generate the ideal of $\Delta_k$ twisted by $H$.
+Their pullbacks, after removal of $E$, generate $H-E$ on $Y_k$.
+Indeed their common zero scheme on $X_k$ is the diagonal, and the first
+resolution is an isomorphism in a neighborhood of it. Thus they define
+a morphism to $\PP^{3k-4}$. For a rational point $P$ over a smooth point
+$[x_1:\cdots:x_k]$ off the diagonal we obtain
+\begin{equation}\label{hE}
+ h_E(P)=h_H(P)-h([x_2-x_1:\cdots:x_k-x_1])+O_{Q,k}(1).
+\end{equation}
+
+\begin{lemma}\label{geom}
+Let $c\in\Q^3$ have least positive common denominator $d$. Suppose that
+$m_1,\ldots,m_k\in\Z^3$ are not all equal and satisfy
+$$
+ Q(m_i-c)=S^2,\quad S\ge1,\quad |m_i-m_1|\le 2r .
+$$
+The point $[m_1-c:\cdots:m_k-c]$ has a unique lift $P$ to $Y_k$, and
+\begin{align}
+ h_H(P)&\le \log S+\log d+O_Q(1),\label{upperH}\\
+ h_E(P)&\ge \log(S/(2r))+\log d-O_{Q,k}(1).\label{lowerE}
+\end{align}
+\end{lemma}
+\begin{proof}
+Every block is nonzero, so the point is smooth and off the center.
+Write $g$ for the positive greatest common divisor of all coordinates
+of the blocks $d(m_i-c)$, and $b$ for that of all $m_i-m_1$, $i\ge2$.
+Minimality of $d$ gives $(g,d)=1$, since a prime dividing both would
+divide every coordinate of $dc$. Subtracting blocks gives $g\mid db$,
+hence $g\mid b$.
+The primitive coordinate formula for the two heights in \eqref{hE} gives
+$$
+ \begin{aligned}
+ h_H(P)&=\log\left(\frac{d\max_i|m_i-c|_\infty}{g}\right),\\
+ h_E(P)&=\log\left(\frac{d\max_i|m_i-c|_\infty}
+                              {\max_{i\ge2}|m_i-m_1|_\infty}\right)
+            +\log(b/g)+O_{Q,k}(1).
+ \end{aligned}
+$$
+Since $\max_i|m_i-c|_\infty\sim_Q S$, both bounds follow.
+\end{proof}
+
+The term $\log d$ in \eqref{lowerE} is important. It will allow the
+translated problem to be treated without a bound on the denominator.
+
+\subsection{Concentration on a curve}
+
+\begin{proposition}\label{capcurve}
+Fix $Q$ as above, $0<\delta<1/2$ and $C_0>0$. There exist
+$D$ and $T_0$ depending only on these data with the following property.
+Let $c\in\Q^3$, $S\ge1$, $T=S d(c)\ge T_0$, and let $\mathcal M$ be
+a set of integer points on $Q(m-c)=S^2$ of diameter at most
+$2C_0T^{1/2-\delta}$. There exists a polynomial of degree at most $D$
+vanishing on $\mathcal M$ whose restriction to the quadric is nonzero.
+The intersection has degree at most $2D$.
+\end{proposition}
+\begin{proof}
+Apply Theorem~\ref{vojta} to $Y_k$ with $L=H$ and $\eta=1$.
+For any nonconstant tuple from $\mathcal M$ whose lift lies outside the
+exceptional set, \eqref{KY} and the location of $G$ give
+$$
+ (2k-3)h_E(P)\le(k+3)h_H(P)+O_{Q,k}(1).
+$$
+Taking $r=C_0T^{1/2-\delta}$ in Lemma~\ref{geom} gives
+$$
+ h_H(P)\le\log T+O_Q(1),\quad
+ h_E(P)\ge(1/2+\delta)\log T-O_{Q,k,C_0}(1).
+$$
+Consequently
+\begin{equation}\label{balance}
+ \left((2k-3)\delta-\tfrac92\right)\log T\le O_{Q,k,C_0}(1).
+\end{equation}
+Choose $k$ so that $(2k-3)\delta>9/2$. The variety and
+exceptional set are now fixed. For sufficiently large $T$, all tuples
+from $\mathcal M^k$ other than constant tuples have lifts in the
+exceptional set. Its image is closed and has dimension below $2k$.
+Adjoining $\Delta_k$ therefore gives a fixed proper closed set in $X_k$
+containing the projective images of all tuples, including repetitions.
+
+Choose a homogeneous polynomial of degree $D$ vanishing on that closed
+set and nonzero on $X_k$. Let $U=\{z\in\AAff^3:Q(z)=1\}$.
+The restriction of this polynomial to $U^k$ is nonzero. Indeed every
+geometric point of $X_k$ with nonzero common value has a representative
+in $U^k$ by a common scaling, and this locus is dense.
+Let $V_D$ be the restrictions to $U$ of polynomials of degree at most
+$D$ over $\C$. The restriction to $U^k$ belongs to $V_D^{\otimes k}$.
+If evaluation of $V_D$ on
+$$
+ \mathcal T=\{(m-c)/S:m\in\mathcal M\}
+$$
+were injective, so would be its $k$-fold tensor power, which is evaluation
+on $\mathcal T^k$. This contradicts the vanishing just proved. A nonzero
+element of the kernel, pulled back by $m\mapsto(m-c)/S$, gives the
+desired polynomial. B\'ezout's theorem gives the degree bound.
+\end{proof}
+
+\section{Integral points on the resulting curves}\label{curves}
+\subsection{The uniform estimate}
+
+\begin{proposition}\label{curve}
+For every integer $d\ge1$ and every $\rho>0$ there is $C_{d,\rho}$
+with the following property. If $C\subset\PP^3_{\C}$ is an irreducible
+curve of degree at most $d$, not contained in the plane at infinity and
+with no real point in that plane, then
+\begin{equation}\label{curvecount}
+ \#\{x\in\Z^3: [1:x]\in C,\ |x|_\infty\le P\}
+ \le C_{d,\rho}P^\rho,\quad P\ge2 .
+\end{equation}
+\end{proposition}
+
+When $C$ is defined over $\Q$, this follows from
+\cite[Corollary~1.4 and Lemma~2.3]{BP}. Indeed the normalization has
+at least two geometric points over infinity, so its logarithmic
+canonical divisor has nonnegative degree. We give a proof for curves
+using Theorem~\ref{vojta}. We follow the parameter and common-height
+arguments of Barreto and Price \cite[Sections~4--5]{BP} and use the
+small diagonal discussed in their introduction \cite[p.~4]{BP}.
+For curves this choice works directly. The Cartesian power of
+a sufficiently large congruence class cannot be contained in a fixed
+proper hypersurface section of the corresponding fiber power.
+This is the point where the one-dimensional case simplifies their argument.
+
+\subsection{A family with controlled parameter height}
+
+Suppose the proposition fails. For an unbounded sequence of $P$ there
+are curves $C_P$ and sets $\mathcal A_P$ of the indicated points with
+$\#\mathcal A_P\ge P^\rho$. We may assume this number exceeds $d^2$.
+A homogeneous polynomial of degree $d$ vanishing on the set vanishes
+identically on $C_P$, by B\'ezout. Conversely these equations cut out
+$C_P$ set-theoretically. To separate any point off the curve, project
+to a plane from a center outside the union of the lines joining the
+point to the curve. This union has dimension at most two. Pull back
+the equation of the image curve and, if necessary, raise the degree
+to $d$ by multiplication by linear forms nonzero at the given point.
+
+Let $t_P$ be the space of these degree $d$ equations, viewed as a
+Grassmannian point. It is the kernel of the integer matrix of monomial
+evaluations on $\mathcal A_P$. In particular $t_P$ is rational and the
+reduced curve is defined over $\Q$. Passing to a subsequence makes the
+rank constant. The maximal minors of a basis of rows give dual
+Pl\"ucker coordinates, so for the Pl\"ucker height
+\begin{equation}\label{param}
+ h(t_P)\le C_d\log P+O_d(1),\quad C_d=d\binom{d+3}{3}.
+\end{equation}
+Choose a subsequence with Zariski closure $T$ of the parameters of
+minimal dimension, taking an irreducible component containing a
+subsequence if needed. The resulting $T$ is geometrically integral
+over $\Q$ by density of its rational points. Indeed, in characteristic
+zero a smooth rational point rules out several conjugate geometric
+components of an integral variety, since that point would lie on all of them. Every fixed proper closed
+subset of $T$ contains only finitely many terms of the subsequence.
+
+Consider the incidence family over $T$ cut out by the corresponding
+spaces of forms. On a dense smooth open $T^\circ\subset T$ we may use
+its reduced structure and assume it is a family of geometrically
+integral projective curves. Here are details of the generic assertions.
+Fiber dimension and geometric irreducibility are constructible in this
+projective family, and the parameters of the sequence are dense.
+The reduced dominant component is geometrically reduced at the generic
+fiber in characteristic zero. Removing vertical components and shrinking
+the base gives geometrically integral fibers by generic flatness and
+openness of geometric integrality for flat proper families. The set of
+parameters with at least two distinct geometric points at infinity is constructible
+by taking the fiber square of the intersection with infinity and
+removing its diagonal before projection. It contains all parameters of
+the sequence, since complex conjugation pairs the points there without
+fixed points. Thus the geometric generic curve has at least two points
+at infinity as well.
+
+In a fixed affine parameter chart choose a nonempty principal open
+$\cU$ of the affine incidence family on which the morphism to $T^\circ$
+is smooth of relative dimension one. We may shrink $T^\circ$ to a
+principal open and include its defining condition in that for $\cU$.
+Write this condition as $J(t,x)\ne0$, clearing fixed denominators so
+that $J$ has integer coefficients. The image of $\cU$ contains a dense
+open of the base. Thus $J(t_P,\cdot)$ does not vanish identically on
+$C_P$ for all sufficiently late terms, and at most
+$d\deg_x J$ of the entries of $\mathcal A_P$ are lost.
+The family and these constants are fixed along the subsequence.
+In what follows, bounded errors may depend on this family, $d$ and
+$\rho$, as well as on the indicated fiber exponent $m$.
+
+\subsection{The common boundary height}
+
+Fix $m\ge3$. Let $U_m$ be the $m$-fold fiber product of $\cU$ over
+$T^\circ$. It is smooth and geometrically integral. Indeed its geometric
+generic fiber is integral and smoothness over the base precludes
+components over proper closed subsets. Take its closure in
+$T\times(\PP^3)^m$ and then the closure of the graph of the map
+\begin{equation}\label{common}
+ (t,x_1,\ldots,x_m)\longmapsto [1:x_1:\cdots:x_m]\in\PP^{3m}.
+\end{equation}
+Resolve the graph and the inverse image of the hyperplane at infinity
+over $\Q$, leaving $U_m$ unchanged \cite{Hir}. This gives a smooth
+projective compactification $R_m$ of $U_m$ with morphisms
+$f:R_m\to T$ and $g:R_m\to\PP^{3m}$ such that
+$D_m=(g^*H_\infty)_{\rm red}$ has simple normal crossings.
+
+The support of $D_m$ consists exactly of the points where at least
+one of the $m$ entries is at infinity. In homogeneous coordinates
+$[X_{i,0}:X_{i,1}:X_{i,2}:X_{i,3}]$ for the $i$th entry and
+$[y_0:(y_{i,j})_{i,j}]$ for the common image, the identities
+$y_0 X_{i,j}=X_{i,0}y_{i,j}$ hold everywhere by closure.
+If some $X_{i,0}=0$ then $y_0=0$. If all $X_{i,0}\ne0$, the condition
+$y_0=0$ would force every $y_{i,j}$ to vanish as well.
+
+Let $A$ be the Pl\"ucker bundle restricted to $T$, and let $s=\dim T$.
+The key estimate concerns points $y$ in $U_m$ with parameter $t_P$
+and entries from $\mathcal A_P$. Off a fixed proper closed subset,
+\begin{equation}\label{canonicalbound}
+ h_{K_{R_m}}(y)\ge -(1+(s+1)C_d)\log P-O_m(1).
+\end{equation}
+In particular the coefficient of $\log P$ is independent of $m$.
+
+To see this, let $C_0$ be the normalization of the geometric
+generic curve and let $B_0$ be its reduced inverse image of infinity.
+The geometric generic fiber of $R_m$ is smooth and maps birationally
+to the product of the original curves. Each dominant coordinate map
+lifts to $C_0$ by normality. The resulting map to $C_0^m$ is birational.
+The boundary on the geometric generic fiber is still a simple normal
+crossings divisor by generic smoothness applied to its strata, and its
+support is the inverse image of the coordinate boundary by the graph
+identities above. The line bundle $K_{C_0}+B_0$
+has a nonzero section because $\#B_0\ge2$, by Riemann--Roch.
+The exterior product on $C_0^m$ pulls back to a nonzero logarithmic
+top form on the resolved generic fiber. Indeed the poles are at most
+simple along the coordinate boundary, and locally the pullback of
+$dz/z$ for a boundary coordinate is a sum of logarithmic differentials
+and a regular form. It follows that $f_*\OO_{R_m}(K_{R_m}+D_m)$
+has positive generic rank. On the generic fiber, using the absolute
+canonical bundle instead of the relative one only tensors with a
+one-dimensional space from the base.
+
+By Popa and Schnell \cite[Variant~1.6]{PS},
+$$
+ f_*\OO_{R_m}(K_{R_m}+D_m)\otimes A^{s+1}
+$$
+is globally generated. In their notation take the exponent one, both
+ample bundles equal to $A$, and twist the direct image of
+$K_{R_m}+D_m+f^*A$ by $A^s$. The threshold $t$ in that statement is one, the twist exponent is $s$,
+and $(R_m,D_m)$ is log canonical. The assertion over $\C$ suffices,
+by base change of global sections. For a zero-dimensional base use
+the preceding generic-fiber argument alone. By the projection formula
+the bundle $K_{R_m}+D_m+(s+1)f^*A$ has a nonzero section. Outside its
+zero set the height is bounded below. Finally
+$$
+ h_{D_m}(y)\le h(g(y))+O_m(1)\le\log P+O_m(1)
+$$
+since $g^*H_\infty-D_m$ is effective and all entries in
+\eqref{common} are integers with a common leading coordinate one.
+Together with \eqref{param} this gives \eqref{canonicalbound}.
+
+\subsection{A congruence class away from the exceptional set}
+
+On the open $U_m$,
+the relative small diagonal is smooth of codimension $m-1$.
+Blow up its closure in $R_m$ and resolve away from $U_m$, obtaining
+$\pi:W_m\to R_m$ with $W_m$ smooth projective. Denote by $E_m$ the
+closure of the exceptional divisor over $U_m$. Then
+$$
+ K_{W_m}\equiv_{\rm lin}\pi^*K_{R_m}+(m-2)E_m+G_m,\quad G_m\ge0 .
+$$
+Indeed the Jacobian divisor is effective for a birational morphism
+between smooth varieties, and its coefficient on the indicated divisor
+is given by the smooth blowup formula. The support of $G_m$ lies over
+the complement of $U_m$.
+
+The line bundle
+$$
+ L_m=\pi^*(g^*H_\infty+f^*A)
+$$
+is big, since the two maps together recover the parameter and every
+entry on $U_m$. Apply Theorem~\ref{vojta} with $\eta=1$.
+Outside the exceptional set, for a lift $z$ of a tuple $y$ as in
+\eqref{canonicalbound} off the diagonal,
+\begin{equation}\label{WY}
+ \begin{aligned}
+ h_{K_{W_m}}(z)&\le(1+C_d)\log P+O_m(1),\\
+ h_{K_{W_m}}(z)&\ge (m-2)h_{E_m}(z)
+                 -(1+(s+1)C_d)\log P-O_m(1).
+ \end{aligned}
+\end{equation}
+The lower bound requires that $y$ avoid the zero set used in
+\eqref{canonicalbound}. Fix $m$ so large that
+\begin{equation}\label{choose}
+ (m-2)\rho/6>2+(s+2)C_d .
+\end{equation}
+All varieties, sections and exceptional sets are now fixed.
+
+Project the exceptional set to $R_m$ and include the zero set above and
+the diagonal closure. Their union is proper. On our affine chart of
+$U_m$ choose a polynomial $\Phi(t,x_1,\ldots,x_m)$ vanishing on this
+union and nonzero on $U_m$. Such a polynomial exists by taking the
+closure in the chart and clearing denominators. It is nonzero on the
+generic fiber, and hence on the fibers of a nonempty open subset of
+the base. This also follows by openness of the smooth morphism on the
+locus $\Phi\ne0$. By the choice of $T$, all sufficiently late $t_P$
+belong to this open subset.
+
+We next choose a prime $p$ between $P^{\rho/6}$ and $2P^{\rho/6}$.
+Outside finitely many fixed primes the family on $\cU$ and its
+relative diagonal spread out smoothly over the chosen base open, and
+the morphism over $U_m$ is the corresponding blowup. Indeed all the
+schemes, open conditions and isomorphisms here are given by finite
+data. One can construct the blowup of the smooth relative diagonal on
+the model and spread out its isomorphism with the prescribed open of
+$W_m$, including the identification of the exceptional divisor with
+$E_m$ there. The open defined by $J\ne0$ is kept in these models,
+so equal affine coordinates over the same reduced parameter give the
+same point of the smooth open. Enlarge the fixed exceptional set of primes to include those
+needed for \eqref{hit} with $E_m$.
+
+For a given $P$, discard primes for which the parameter is outside
+the chosen chart or base open after reduction. For each entry $x$
+also discard the primes for which $J(t_P,x)$ vanishes after reduction.
+For each $x\in\mathcal A_P\cap\cU_{t_P}$ this excludes only $O_m(1)$
+primes in our interval. In fact the denominators of chart coordinates and nonzero numerators
+and denominators of the open conditions have logarithmic size
+$O_m(\log P)$ by \eqref{param}. We may take the open conditions on
+the base to be principal. The number of primes in the interval tends
+to infinity. Averaging over them yields one prime at which at least
+half the retained entries reduce into the smooth open.
+Among these entries at least a constant times
+$$
+ P^\rho/p^3\gtrsim P^{\rho/2}
+$$
+lie in one residue class of $\Z^3$ modulo $p$. Denote this set by $S_P$.
+
+For large $P$, $\Phi$ cannot vanish at every tuple of $S_P^m$.
+Indeed a polynomial of degree at most $e$ in a block, if nonzero
+on $C_P$, has at most $de$ zeros there. Taking $e$ to bound every
+block degree of $\Phi$, we have $\#S_P>de$. Fixing all but one
+entry and successively allowing each variable to range over the
+whole affine curve would force $\Phi$ to vanish on the fiber,
+a contradiction. Choose a tuple where it does not vanish.
+
+This tuple is off the diagonal in characteristic zero and reduces
+into the relative diagonal in characteristic $p$. Its lift $z$ reduces
+into $E_m$ by properness and the blowup description over $U_m$. Thus
+$h_{E_m}(z)\ge\log p-O_m(1)$. Substitution into \eqref{WY} gives
+$$
+ \left((m-2)\rho/6-2-(s+2)C_d\right)\log P\le O_m(1),
+$$
+contrary to \eqref{choose}. This proves Proposition~\ref{curve}.
+
+\section{The cap estimate}\label{finish}
+\subsection{Rational forms and rational centers}
+
+We first prove \eqref{ell}. Absorb the positive scalar in $A$ into the
+radius. It suffices to work with a fixed positive definite rational
+form $Q$ and radius $S$ equal to a fixed multiple of $R$. When $S<1$
+the entire ellipsoid is contained in a ball of bounded radius, so suppose
+$S\ge1$. Write $T=S d(c)$ and $s=T^{1/2-\delta}$ with $0<\delta<1/2$.
+If $T$ is bounded in terms of $Q,\delta$, the assertion follows from
+the same elementary lattice count.
+
+Consider first the integer points in a ball of radius $u\le s$ on this
+ellipsoid. Proposition~\ref{capcurve} with $C_0=1$ places them on an
+intersection of bounded degree. Translate by one of the integer points,
+if there is one. The translated coordinates are integers of maximum norm
+at most $2u$. The equation at infinity is still $Q(x)=0$, so no component
+has a real point at infinity. Discard components entirely at infinity and
+apply Proposition~\ref{curve} with $P=2+2u$ to each remaining irreducible
+component. The number of points is at most
+\begin{equation}\label{smallcap}
+ C_{Q,\delta,\rho}(1+u)^\rho
+\end{equation}
+for every $\rho>0$. This translation keeps the loss local even when $c$
+has very large coordinates.
+
+For $r>s$, the part of the ellipsoid inside $B(w,r)$ is covered by
+$O_Q(1+r^2/s^2)$ balls of radius $s$. To see this, fix an invertible
+matrix $M$ with $Q(x)=|Mx|^2$. The map $x\mapsto M(x-c)$ takes the
+ellipsoid to $S\bS^2$. In its image take a maximal set of points
+separated by $\tau=\min(S,s/\|M^{-1}\|)$. The spherical caps of chordal
+radius $\tau/2$ centered there have disjoint interiors and area
+$\pi\tau^2/4$ each. Their union is contained in the sphere and in
+a ball of radius $\|M\|r+\tau/2$. Recentering this ball at any point of
+the intersection and doubling its radius bounds the union's area by
+$O_Q(\min(S^2,(r+\tau)^2))$. This gives the stated covering number,
+since for $\tau=S$ only a bounded number are needed, and the
+$\tau$-balls pull back inside balls of radius $s$.
+
+By \eqref{smallcap} and the covering,
+$$
+ \begin{aligned}
+ N_A(c,w;R,r)&\lesssim_{A,\delta,\rho}
+ (1+r)^\rho(1+r^2 T^{-1+2\delta})\\
+ &\lesssim_{A,\delta,\rho}(1+r)^\rho T^{2\delta}(1+r^2/T).
+ \end{aligned}
+$$
+Since $r>T^{1/2-\delta}$,
+$T^{2\delta}\le r^{2\delta/(1/2-\delta)}$.
+Choose $\rho=\eps/2$ and $\delta=\min(\eps/16,1/4)$.
+Then $2\delta/(1/2-\delta)\le\eps/2$.
+The case $r\le s$ follows from \eqref{smallcap} with $u=r$.
+Since $T\sim_A R d(c)$, this proves \eqref{ell}.
+
+\subsection{An irrationality dichotomy}
+
+We prove \eqref{irr} using only Proposition~\ref{curve}.
+Let $\mathcal M$ be the set counted by $N_A(c,w;R,r)$ and assume it is
+nonempty. Choose $m_0\in\mathcal M$, write $\mathcal P=\mathcal M-m_0$
+and set $a=c-m_0$. Then
+\begin{equation}\label{translated}
+ |x|\le 2r,\quad x^{\mathsf T}Ax=2(Aa)\cdot x\quad (x\in\mathcal P).
+\end{equation}
+Let $F(x)=x^{\mathsf T}Ax-2(Aa)\cdot x$.
+The vector space of real polynomials of degree at most two vanishing
+on $\mathcal P$ contains $F$ and is the kernel of an integer matrix.
+If it were one-dimensional, $F$ would be a real multiple of a polynomial
+with rational coefficients. Its quadratic and linear terms would then
+give $A=\lambda B$ with $B$ rational and invertible, and $Ba\in\Q^3$.
+This would imply $a,c\in\Q^3$, contrary to the alternatives in
+part (ii) of Theorem~\ref{real}.
+
+We can therefore choose another polynomial $G$ in the kernel independent
+of $F$. The homogenization of $F$ is irreducible over $\C$ since its
+quadratic part in $x$ has rank three, whereas a product of two linear
+forms has rank at most two. Homogenize $G$ to its own degree, which
+is one or two. The two projective surfaces have no common component,
+so their intersection has degree at most four. It has no real point at
+infinity by positive definiteness. Discard any component contained
+in the plane at infinity, since it contributes no affine point.
+Proposition~\ref{curve} applied to each remaining component with
+$P=2+2r$ gives \eqref{irr}. The constant depends
+only on $\eps$ because the degree bound is absolute. This completes
+the proof of Theorem~\ref{real} and hence of Theorem~\ref{main}.
+
+\medskip
+\noindent\textbf{AI disclosure.} Codex assisted in developing, checking and writing
+the arguments in this research draft. The author takes full responsibility for its contents.
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{BP} K. Barreto and L. Price, Concentration of rational points, Hypothesis $K$,
+and the weak Manin conjecture, Hexagon Math, 2612.02325v1 (2026).
+
+\vspace{-0.3cm}
+
+\bibitem{BR} J. Bourgain and Z. Rudnick, Restriction of toral eigenfunctions to
+hypersurfaces and nodal sets, Geom. Funct. Anal. {\bf 22} (2012), 878--937.
+
+\vspace{-0.3cm}
+
+\bibitem{EMV} J.~S. Ellenberg, Ph. Michel and A. Venkatesh, Linnik's ergodic method
+and the distribution of integer points on spheres, in \textit{Automorphic
+Representations and $L$-Functions}, Tata Inst. Fundam. Res. Stud. Math.,
+vol.~22, Tata Institute of Fundamental Research, Mumbai, 2013, 119--185.
+
+\vspace{-0.3cm}
+
+\bibitem{HS} M. Hindry and J.~H. Silverman, \textit{Diophantine Geometry:
+An Introduction}, Graduate Texts in Mathematics, vol.~201, Springer-Verlag,
+New York, 2000.
+
+\vspace{-0.3cm}
+
+\bibitem{Hir} H. Hironaka, Resolution of singularities of an algebraic variety over
+a field of characteristic zero. I, II, Ann. of Math. (2) {\bf 79} (1964),
+109--203, 205--326.
+
+\vspace{-0.3cm}
+
+\bibitem{HR} P. Humphries and M. Radziwi\l\l, Optimal small scale equidistribution of
+lattice points on the sphere, Heegner points, and closed geodesics, Comm. Pure Appl.
+Math. {\bf 75} (2022), 1936--1996.
+
+\vspace{-0.3cm}
+
+\bibitem{Maf} R.~W. Maffucci, Nodal intersections for random waves against
+a segment on the $3$-dimensional torus, J. Funct. Anal. {\bf 272} (2017), 5218--5254.
+
+\vspace{-0.3cm}
+
+\bibitem{McK} D. McKinnon, Vojta's conjecture implies the Batyrev--Manin conjecture
+for $K3$ surfaces, Bull. Lond. Math. Soc. {\bf 43} (2011), 1111--1118.
+
+\vspace{-0.3cm}
+
+\bibitem{OAI} OpenAI, Vojta's conjecture and strong Bombieri--Lang,
+\href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{OpenAI mathematical preprint},
+December 11, 2026, Theorem~A.
+
+\vspace{-0.3cm}
+
+\bibitem{PS} M. Popa and C. Schnell, On direct images of pluricanonical bundles,
+Algebra Number Theory {\bf 8} (2014), 2273--2295.
+
+\vspace{-0.3cm}
+
+\bibitem{ZZ} L. Zhang and W. Zhang, Bourgain's conjecture for the two-torus via
+Vojta's height inequality, arXiv: 2612.21341v1.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,16 @@
+# The Bourgain–Rudnick cap bound from Vojta’s height inequality
+
+> This preprint uses the rational-point case of Vojta’s height inequality to derive the Bourgain–Rudnick cap bound. It also gives a stronger estimate that depends on the denominator of a rational sphere center.
+
+Ziming Wang · Preprint · 27 Dec 2026
+
+## Paper
+
+- [Paper website](https://wzm924.github.io/bourgain-rudnick-spherical-caps/)
+- [Full text PDF](https://wzm924.github.io/bourgain-rudnick-spherical-caps/main.pdf)
+- [LaTeX source](https://wzm924.github.io/bourgain-rudnick-spherical-caps/main.tex)
+- [BibTeX](https://wzm924.github.io/bourgain-rudnick-spherical-caps/citation.bib)
+- [Citation file](https://wzm924.github.io/bourgain-rudnick-spherical-caps/CITATION.cff)
+- [DOI 10.5281/zenodo.25675017](https://doi.org/10.5281/zenodo.25675017)
+- [Research summary](https://wzm924.github.io/bourgain-rudnick-spherical-caps/paper.md)
+- [Repository](https://github.com/wzm924/bourgain-rudnick-spherical-caps)

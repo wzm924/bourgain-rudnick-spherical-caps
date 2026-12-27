@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the preprint below."
+title: "The Bourgain–Rudnick cap bound from Vojta’s height inequality"
+authors:
+  - given-names: "Ziming"
+    family-names: "Wang"
+    affiliation: "Beijing University of Posts and Telecommunications"
+    orcid: "https://orcid.org/0009-0006-0071-3395"
+url: "https://wzm924.github.io/bourgain-rudnick-spherical-caps/"
+date-released: 2026-12-27
+preferred-citation:
+  type: unpublished
+  title: "The Bourgain–Rudnick cap bound from Vojta’s height inequality"
+  authors:
+    - given-names: "Ziming"
+      family-names: "Wang"
+      affiliation: "Beijing University of Posts and Telecommunications"
+      orcid: "https://orcid.org/0009-0006-0071-3395"
+  year: 2026
+  doi: "10.5281/zenodo.25675017"
+  url: "https://wzm924.github.io/bourgain-rudnick-spherical-caps/"
+  notes: "Preprint. 27 Dec 2026"
